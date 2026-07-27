@@ -1,0 +1,22 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+
+# Config & validation
+pydantic==2.10.4
+pydantic-settings==2.7.0
+
+# Storage
+SQLAlchemy==2.0.36
+
+# AI provider SDK (swap/extend behind app/providers/)
+anthropic==0.42.0
+
+# Retrieval (pure-Python BM25, no native deps)
+rank-bm25==0.2.2
+
+# Rate limiting
+slowapi==0.1.9
+
+# Form / file uploads (CSV import)
+python-multipart==0.0.20

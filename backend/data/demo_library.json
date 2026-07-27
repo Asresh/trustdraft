@@ -1,0 +1,275 @@
+{
+  "_comment": "Demo answer library for a FICTIONAL vendor, 'Acme Cloud, Inc.' Realistic CAIQ/SIG-style Q&A used to seed the app so the first run looks populated. Replace with your own approved answers. Nothing here describes a real company.",
+  "entries": [
+    {
+      "category": "Access Control",
+      "tags": "mfa,authentication,sso",
+      "question": "Do you enforce multi-factor authentication (MFA) for access to production systems?",
+      "answer": "Yes. MFA is enforced for all employee access to production environments, administrative consoles, and the corporate identity provider. We use hardware-backed or TOTP factors; SMS-based factors are disabled for privileged accounts."
+    },
+    {
+      "category": "Access Control",
+      "tags": "rbac,least-privilege,provisioning",
+      "question": "How do you manage user access rights and enforce least privilege?",
+      "answer": "Access is granted through role-based access control (RBAC) following the principle of least privilege. Access is provisioned via an approval workflow tied to HR onboarding, reviewed quarterly, and revoked automatically upon termination through our identity provider."
+    },
+    {
+      "category": "Access Control",
+      "tags": "access-review,recertification",
+      "question": "How frequently are user access reviews performed?",
+      "answer": "Access to production systems and sensitive data is reviewed and recertified at least quarterly by the relevant system owners. Findings are tracked to remediation in our ticketing system, and evidence of each review is retained for audit."
+    },
+    {
+      "category": "Access Control",
+      "tags": "password,policy,credentials",
+      "question": "What is your password policy for internal accounts?",
+      "answer": "Passwords require a minimum of 14 characters, are checked against known-breached password lists, and never expire on a fixed schedule (per NIST 800-63B guidance). All credentials are stored salted and hashed. Shared accounts are prohibited."
+    },
+    {
+      "category": "Encryption",
+      "tags": "encryption,tls,in-transit",
+      "question": "Is data encrypted in transit?",
+      "answer": "Yes. All data in transit is encrypted using TLS 1.2 or higher. TLS 1.0/1.1 are disabled. We enforce HSTS on all public endpoints and use modern cipher suites with forward secrecy."
+    },
+    {
+      "category": "Encryption",
+      "tags": "encryption,at-rest,aes",
+      "question": "Is customer data encrypted at rest?",
+      "answer": "Yes. All customer data is encrypted at rest using AES-256. Encryption is applied at the storage and database layers using our cloud provider's managed encryption, with keys managed in a dedicated key management service."
+    },
+    {
+      "category": "Encryption",
+      "tags": "key-management,kms,rotation",
+      "question": "How are encryption keys managed and rotated?",
+      "answer": "Encryption keys are managed in a cloud key management service (KMS) with access restricted by IAM policy and logged. Keys are rotated at least annually, and access to key material is limited to a small set of authorized personnel under separation-of-duties controls."
+    },
+    {
+      "category": "Data Privacy",
+      "tags": "gdpr,privacy,dsr",
+      "question": "How do you support GDPR data subject rights (access, deletion, portability)?",
+      "answer": "We support data subject requests for access, rectification, deletion, and portability. Customers can initiate requests through their account team or privacy@acmecloud.example, and we fulfill verified requests within 30 days. Data can be exported in a machine-readable format on request."
+    },
+    {
+      "category": "Data Privacy",
+      "tags": "data-retention,deletion",
+      "question": "What is your data retention and deletion policy?",
+      "answer": "Customer data is retained for the duration of the contract. Upon termination, customer data is deleted from production systems within 30 days and from backups within 90 days, after which a certificate of deletion is available on request."
+    },
+    {
+      "category": "Data Privacy",
+      "tags": "subprocessors,data-sharing",
+      "question": "Do you share customer data with third parties or subprocessors?",
+      "answer": "We do not sell customer data. We use a limited set of vetted subprocessors (e.g., cloud hosting, email delivery) strictly to provide the service. A current subprocessor list is published and customers are notified of material changes in advance."
+    },
+    {
+      "category": "Data Privacy",
+      "tags": "data-residency,location",
+      "question": "Where is customer data stored (data residency)?",
+      "answer": "Customer data is stored in the region selected at provisioning. We offer US and EU data residency options, and data does not leave the selected region except for encrypted backups within the same geography."
+    },
+    {
+      "category": "Compliance & Certifications",
+      "tags": "soc2,audit,certification",
+      "question": "Do you hold a SOC 2 Type II report?",
+      "answer": "Yes. We maintain a SOC 2 Type II report covering Security, Availability, and Confidentiality, audited annually by an independent CPA firm. The current report is available to customers and prospects under NDA through our trust portal."
+    },
+    {
+      "category": "Compliance & Certifications",
+      "tags": "iso27001,certification",
+      "question": "Are you ISO 27001 certified?",
+      "answer": "Yes. We hold ISO/IEC 27001 certification for our information security management system (ISMS), covering the development and operation of our platform. The certificate and statement of applicability are available on request."
+    },
+    {
+      "category": "Compliance & Certifications",
+      "tags": "pci,hipaa,scope",
+      "question": "Are you PCI DSS or HIPAA compliant?",
+      "answer": "We do not store cardholder data; all payments are handled by a PCI DSS Level 1 certified payment processor. For healthcare customers, we can enter into a Business Associate Agreement (BAA) and operate the service in a HIPAA-aligned configuration."
+    },
+    {
+      "category": "Business Continuity",
+      "tags": "backup,recovery,rpo-rto",
+      "question": "What are your backup, RPO, and RTO commitments?",
+      "answer": "Databases are backed up continuously with point-in-time recovery. Our recovery point objective (RPO) is 1 hour and our recovery time objective (RTO) is 4 hours for the production service. Backups are encrypted and tested through periodic restoration drills."
+    },
+    {
+      "category": "Business Continuity",
+      "tags": "dr,disaster-recovery,failover",
+      "question": "Do you have a disaster recovery plan and how often is it tested?",
+      "answer": "Yes. We maintain a documented disaster recovery plan with defined roles and runbooks. It is tested at least annually through tabletop exercises and failover tests, and results feed into continuous improvement of the plan."
+    },
+    {
+      "category": "Business Continuity",
+      "tags": "availability,uptime,sla",
+      "question": "What is your uptime SLA and historical availability?",
+      "answer": "We commit to a 99.9% monthly uptime SLA for the production service, with service credits defined in the agreement. Real-time and historical availability are published on our public status page."
+    },
+    {
+      "category": "Infrastructure & Cloud",
+      "tags": "hosting,aws,cloud",
+      "question": "Where is your infrastructure hosted?",
+      "answer": "Our platform is hosted on a major public cloud provider (AWS) across multiple availability zones. We do not operate our own physical data centers; physical and environmental security is inherited from the cloud provider's audited controls."
+    },
+    {
+      "category": "Infrastructure & Cloud",
+      "tags": "segregation,multi-tenancy,isolation",
+      "question": "How do you isolate customer data in a multi-tenant environment?",
+      "answer": "The platform is multi-tenant with logical isolation enforced at the application and database layers. Every request is scoped to a tenant identifier, and authorization checks prevent cross-tenant access. Dedicated single-tenant deployments are available for enterprise plans."
+    },
+    {
+      "category": "Infrastructure & Cloud",
+      "tags": "hardening,configuration,cis",
+      "question": "How are servers and infrastructure hardened?",
+      "answer": "Infrastructure is provisioned as immutable, hardened images aligned to CIS benchmarks and rebuilt from source regularly. Configuration is managed as code and reviewed, and drift is detected automatically. Unused ports and services are disabled by default."
+    },
+    {
+      "category": "Application Security",
+      "tags": "sdlc,secure-development,review",
+      "question": "Describe your secure software development lifecycle (SDLC).",
+      "answer": "All code changes go through peer review and automated CI checks before merge. Our SDLC includes threat modeling for significant features, mandatory code review, static analysis (SAST), and dependency scanning. Developers receive annual secure-coding training."
+    },
+    {
+      "category": "Application Security",
+      "tags": "sast,dast,scanning",
+      "question": "What application security testing do you perform?",
+      "answer": "We run static application security testing (SAST) and software composition analysis on every pull request, and dynamic testing (DAST) against staging on a recurring basis. Critical and high findings are triaged and remediated under defined SLAs."
+    },
+    {
+      "category": "Application Security",
+      "tags": "pentest,penetration-testing",
+      "question": "Do you conduct third-party penetration tests?",
+      "answer": "Yes. We engage an independent security firm to perform application and infrastructure penetration testing at least annually and after significant architectural changes. A summary report (letter of attestation) is available to customers under NDA."
+    },
+    {
+      "category": "Application Security",
+      "tags": "vulnerability,patching,sla",
+      "question": "What are your vulnerability remediation timelines?",
+      "answer": "Vulnerabilities are prioritized by severity. Our target remediation SLAs are 15 days for critical, 30 days for high, 90 days for medium, and best-effort for low. Timelines are tracked centrally and exceptions require documented risk acceptance."
+    },
+    {
+      "category": "Application Security",
+      "tags": "dependencies,supply-chain,sbom",
+      "question": "How do you manage open-source and third-party dependency risk?",
+      "answer": "Dependencies are scanned continuously for known vulnerabilities and license issues, with automated pull requests for updates. We maintain a software bill of materials (SBOM) and pin dependencies to reviewed versions."
+    },
+    {
+      "category": "Incident Response",
+      "tags": "incident,response,plan",
+      "question": "Do you have an incident response plan?",
+      "answer": "Yes. We maintain a documented incident response plan defining severity levels, roles, communication paths, and escalation. The plan is reviewed annually and exercised through simulations. A 24/7 on-call rotation handles security and availability incidents."
+    },
+    {
+      "category": "Incident Response",
+      "tags": "breach-notification,notification",
+      "question": "What is your breach notification commitment to customers?",
+      "answer": "In the event of a confirmed security breach affecting customer data, we notify affected customers without undue delay and within the timeframe required by contract and applicable law (typically within 72 hours of confirmation), including known facts and remediation steps."
+    },
+    {
+      "category": "Incident Response",
+      "tags": "forensics,logging,investigation",
+      "question": "How do you investigate security incidents?",
+      "answer": "We retain centralized, tamper-evident logs that support forensic investigation. Incidents follow a documented process of detection, containment, eradication, recovery, and post-incident review, with root-cause analysis and corrective actions tracked to closure."
+    },
+    {
+      "category": "Logging & Monitoring",
+      "tags": "logging,siem,monitoring",
+      "question": "What security logging and monitoring do you have in place?",
+      "answer": "Security-relevant events from applications, infrastructure, and identity systems are centralized in a SIEM with automated alerting. Logs are retained for at least 12 months. We monitor for anomalous access, privilege escalation, and configuration changes 24/7."
+    },
+    {
+      "category": "Logging & Monitoring",
+      "tags": "audit-log,customer-visibility",
+      "question": "Do customers have access to audit logs of activity in their account?",
+      "answer": "Yes. Administrators can view and export an audit log of significant actions within their account, including logins, permission changes, and data exports. Audit log retention and API access are available on enterprise plans."
+    },
+    {
+      "category": "Network Security",
+      "tags": "firewall,network,segmentation",
+      "question": "How is your network segmented and protected?",
+      "answer": "Production networks are segmented from corporate and development environments. Access is controlled by security groups and network ACLs following least privilege, with no direct public access to databases. Administrative access requires a bastion and MFA."
+    },
+    {
+      "category": "Network Security",
+      "tags": "waf,ddos,protection",
+      "question": "Do you use a web application firewall (WAF) and DDoS protection?",
+      "answer": "Yes. Public endpoints sit behind a web application firewall (WAF) and managed DDoS protection provided by our CDN and cloud provider. WAF rules are tuned to the application and monitored for false positives and emerging threats."
+    },
+    {
+      "category": "Network Security",
+      "tags": "remote-access,vpn,zero-trust",
+      "question": "How do employees access internal systems remotely?",
+      "answer": "Employee access to internal systems uses a zero-trust access model with device posture checks and MFA, rather than a flat corporate VPN. Access is brokered per-application and logged, and unmanaged devices are denied access to sensitive systems."
+    },
+    {
+      "category": "Personnel Security",
+      "tags": "background-check,hiring",
+      "question": "Do you perform background checks on employees?",
+      "answer": "Yes. Where permitted by local law, all employees undergo background screening prior to employment. Employees with access to production or customer data are subject to additional vetting appropriate to their role."
+    },
+    {
+      "category": "Personnel Security",
+      "tags": "security-training,awareness",
+      "question": "Do employees receive security awareness training?",
+      "answer": "Yes. All employees complete security awareness training at onboarding and at least annually thereafter, including phishing simulations. Engineers receive additional secure-development training relevant to their responsibilities."
+    },
+    {
+      "category": "Personnel Security",
+      "tags": "confidentiality,nda,offboarding",
+      "question": "Are employees bound by confidentiality agreements, and how is offboarding handled?",
+      "answer": "All employees sign confidentiality agreements as a condition of employment. Offboarding is driven by HR and automatically revokes system access, disables accounts, and reclaims assets within one business day of departure."
+    },
+    {
+      "category": "Vendor Management",
+      "tags": "vendor-risk,third-party",
+      "question": "How do you assess the security of your vendors and subprocessors?",
+      "answer": "Vendors handling customer data undergo a security review before onboarding, including review of their certifications (e.g., SOC 2) and contractual security and privacy commitments. Critical vendors are reassessed at least annually."
+    },
+    {
+      "category": "Vendor Management",
+      "tags": "dpa,contracts,scc",
+      "question": "Will you sign a Data Processing Agreement (DPA)?",
+      "answer": "Yes. We offer a standard Data Processing Agreement that incorporates the EU Standard Contractual Clauses for international transfers where applicable. Our DPA is available for review and signature as part of contracting."
+    },
+    {
+      "category": "Governance",
+      "tags": "security-team,ciso,governance",
+      "question": "Do you have a dedicated security team and a CISO?",
+      "answer": "Yes. We have a dedicated security team led by a Chief Information Security Officer (CISO) who reports to executive leadership. Security responsibilities, policies, and risk decisions are governed by a documented information security program reviewed annually."
+    },
+    {
+      "category": "Governance",
+      "tags": "policies,information-security-policy",
+      "question": "Do you maintain documented information security policies?",
+      "answer": "Yes. We maintain a comprehensive set of information security policies covering access control, encryption, incident response, acceptable use, change management, and more. Policies are approved by management, communicated to staff, and reviewed at least annually."
+    },
+    {
+      "category": "Governance",
+      "tags": "risk-assessment,risk-management",
+      "question": "How do you perform risk assessments?",
+      "answer": "We conduct formal risk assessments at least annually and upon significant change, identifying, scoring, and treating risks to confidentiality, integrity, and availability. Risk treatment decisions and residual risk acceptance are documented and tracked."
+    },
+    {
+      "category": "Change Management",
+      "tags": "change-management,deployment",
+      "question": "Describe your change management process.",
+      "answer": "All production changes follow a documented change management process: peer-reviewed pull requests, automated testing in CI, staged rollout, and the ability to roll back. Emergency changes follow an expedited path with retrospective review and approval."
+    },
+    {
+      "category": "Endpoint Security",
+      "tags": "endpoint,mdm,edr",
+      "question": "How are employee laptops and endpoints secured?",
+      "answer": "Company endpoints are managed via mobile device management (MDM) with enforced disk encryption, screen lock, endpoint detection and response (EDR), and automatic patching. Devices failing posture checks are blocked from accessing sensitive systems."
+    },
+    {
+      "category": "Data Privacy",
+      "tags": "pii,data-classification",
+      "question": "How do you classify and handle sensitive data such as PII?",
+      "answer": "We maintain a data classification scheme and handle personally identifiable information (PII) under the strictest handling tier: encrypted at rest and in transit, access restricted on a need-to-know basis, and excluded from non-production environments by default."
+    },
+    {
+      "category": "Application Security",
+      "tags": "api-security,authentication,tokens",
+      "question": "How is access to your API authenticated and authorized?",
+      "answer": "API access uses per-tenant API keys or OAuth 2.0 bearer tokens scoped to least privilege. Keys can be rotated and revoked by administrators, all API calls are logged, and rate limiting protects against abuse."
+    }
+  ]
+}
