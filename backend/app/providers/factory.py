@@ -16,13 +16,13 @@ def build_provider(settings: Settings | None = None) -> LLMProvider:
     settings = settings or get_settings()
 
     if settings.demo_mode:
-        return MockProvider()
+        return MockProvider(latency_ms=settings.mock_latency_ms)
 
     provider_name = settings.ai_provider.lower()
     if provider_name == "anthropic":
         return AnthropicProvider(api_key=settings.anthropic_api_key)
     if provider_name == "mock":
-        return MockProvider()
+        return MockProvider(latency_ms=settings.mock_latency_ms)
 
     # Unknown provider name: fail safe into demo mode rather than crashing.
-    return MockProvider()
+    return MockProvider(latency_ms=settings.mock_latency_ms)

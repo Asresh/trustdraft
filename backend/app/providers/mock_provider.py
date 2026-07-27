@@ -9,6 +9,7 @@ demo behaves believably without an LLM.
 from __future__ import annotations
 
 import re
+import time
 from typing import List, Set
 
 from .base import AnswerDraft, Candidate, LLMProvider
@@ -30,6 +31,9 @@ def _overlap(a: str, b: str) -> float:
 class MockProvider(LLMProvider):
     name = "mock"
 
+    def __init__(self, latency_ms: int = 0) -> None:
+        self._latency_ms = max(0, latency_ms)
+
     def draft_answer(
         self,
         question: str,
@@ -39,6 +43,8 @@ class MockProvider(LLMProvider):
         max_tokens: int,
         timeout: float,
     ) -> AnswerDraft:
+        if self._latency_ms:
+            time.sleep(self._latency_ms / 1000.0)
         if not candidates:
             return AnswerDraft(
                 answer=(

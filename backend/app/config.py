@@ -10,7 +10,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import List
 
-from pydantic import Field, field_validator
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -26,9 +26,16 @@ class Settings(BaseSettings):
     retrieval_top_k: int = Field(default=5, alias="RETRIEVAL_TOP_K")
     ai_request_timeout: float = Field(default=60.0, alias="AI_REQUEST_TIMEOUT")
 
+    # Demo-only: artificial latency (ms) for the mock provider so the UI's
+    # loading state is observable. Default 0 = instant, no effect in real use.
+    mock_latency_ms: int = Field(default=0, alias="MOCK_LATENCY_MS")
+
     # --- Server ---
-    cors_origins: List[str] = Field(
-        default_factory=lambda: ["http://localhost:5173", "http://127.0.0.1:5173"],
+    # Stored as a raw comma-separated string. pydantic-settings would otherwise
+    # try to JSON-decode a List[str] env var and reject "a,b" — so we split
+    # ourselves via the cors_origins property below.
+    cors_origins_raw: str = Field(
+        default="http://localhost:5173,http://127.0.0.1:5173",
         alias="CORS_ORIGINS",
     )
     database_url: str = Field(default="sqlite:///./data/trustdraft.db", alias="DATABASE_URL")
@@ -43,13 +50,10 @@ class Settings(BaseSettings):
         populate_by_name=True,
     )
 
-    @field_validator("cors_origins", mode="before")
-    @classmethod
-    def _split_origins(cls, value: object) -> object:
-        """Accept a comma-separated string from the environment."""
-        if isinstance(value, str):
-            return [origin.strip() for origin in value.split(",") if origin.strip()]
-        return value
+    @property
+    def cors_origins(self) -> List[str]:
+        """Allowed browser origins, parsed from the comma-separated raw value."""
+        return [o.strip() for o in self.cors_origins_raw.split(",") if o.strip()]
 
     @property
     def demo_mode(self) -> bool:
